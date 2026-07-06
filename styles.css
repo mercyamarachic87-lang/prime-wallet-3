@@ -1,0 +1,3009 @@
+/* ===========================================
+   PRIME WALLET - COMPLETE CSS OVERHAUL
+   Colors optimized for light & dark modes
+   =========================================== */
+
+:root {
+  /* Primary Blue Theme */
+  --primary: #0066CC;
+  --primary-light: #3399FF;
+  --primary-dark: #004C99;
+  /* Flap/CTA visibility tweaks for light mode */
+  --flap-bg: #e6f0ff;
+  --flap-border: #cbd5e1;
+  
+  /* Currency Colors - Distinct & Visible */
+  --ngn-color: #10B981;
+  --usd-color: #0066CC;
+  --gbp-color: #F59E0B;
+  --eur-color: #8B5CF6;
+  --crypto-color: #F7931A;
+  
+  /* Semantic Colors */
+  --success: #10B981;
+  --success-light: #D1FAE5;
+  --success-dark: #059669;
+  --danger: #EF4444;
+  --danger-light: #FEE2E2;
+  --danger-dark: #DC2626;
+  --warning: #F59E0B;
+  --warning-light: #FEF3C7;
+  --warning-dark: #D97706;
+  
+  /* Light Mode */
+  --bg: #F5F7FA;
+  --card: #FFFFFF;
+  --card-alt: #F8FAFC;
+  --border: #E2E8F0;
+  --border-light: #F1F5F9;
+  --text: #1E293B;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+  --divider: #E2E8F0;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+  --shadow-xl: 0 12px 40px rgba(0,0,0,0.16);
+  
+  /* Spacing */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+  
+  /* Fonts */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --bg: #0F172A;
+  --card: #1E293B;
+  --card-alt: #334155;
+  --border: #334155;
+  --border-light: #475569;
+  --text: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --divider: #334155;
+  
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow: 0 4px 12px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.4);
+  --shadow-xl: 0 12px 40px rgba(0,0,0,0.5);
+  --flap-bg: rgba(2,6,23,0.85);
+  --flap-border: rgba(255,255,255,0.15);
+}
+
+/* ===========================================
+   GLOBAL SPACING — All cards/boxes/pallets
+   =========================================== */
+
+/* Ensure every card/section has consistent spacing */
+.wallet-card,
+.multi-currency-overview,
+.trading-allocation,
+.pending-alerts,
+.quick-actions,
+.recent-transactions,
+.savings-overview,
+.investment-overview,
+.loan-eligibility,
+.crypto-overview,
+.liquidate-overview,
+.trading-overview,
+.platforms-section,
+.allocation-section,
+.pnl-section,
+.trade-history,
+.currency-balances,
+.exchange-rates-table,
+.savings-goals,
+.my-investments,
+.active-loans,
+.crypto-wallets,
+.crypto-assets,
+.active-loans,
+.goals-list,
+.investments-list,
+.loans-list,
+.wallets-list,
+.crypto-list,
+.transactions-full-list,
+.transactions-list,
+.balance-grid,
+.converter-box,
+.form-container,
+.bills-categories,
+.investment-tabs,
+.invest-content,
+.network-grid,
+.quick-amounts,
+.profile-header,
+.profile-menu,
+.eligibility-card,
+.crypto-balance-card,
+.liquidate-balance-card,
+.trading-balance-card,
+.savings-card,
+.investment-card,
+.notification-item,
+.transaction-item,
+.goal-item,
+.investment-holding,
+.loan-item,
+.wallet-asset,
+.crypto-item,
+.platform-item,
+.trade-item,
+.rate-row,
+.menu-item,
+.invest-item,
+.investment-liquidate-item {
+  margin-bottom: 16px;
+}
+
+/* Remove double spacing on last children */
+.wallet-card:last-child,
+.multi-currency-overview:last-child,
+.trading-allocation:last-child,
+.pending-alerts:last-child,
+.quick-actions:last-child,
+.recent-transactions:last-child,
+.savings-overview:last-child,
+.investment-overview:last-child,
+.loan-eligibility:last-child,
+.crypto-overview:last-child,
+.liquidate-overview:last-child,
+.trading-overview:last-child,
+.platforms-section:last-child,
+.allocation-section:last-child,
+.pnl-section:last-child,
+.trade-history:last-child,
+.currency-balances:last-child,
+.exchange-rates-table:last-child,
+.savings-goals:last-child,
+.my-investments:last-child,
+.active-loans:last-child,
+.crypto-wallets:last-child,
+.crypto-assets:last-child,
+.goals-list:last-child,
+.investments-list:last-child,
+.loans-list:last-child,
+.wallets-list:last-child,
+.crypto-list:last-child,
+.transactions-full-list:last-child,
+.transactions-list:last-child,
+.balance-grid:last-child,
+.converter-box:last-child,
+.form-container:last-child,
+.bills-categories:last-child,
+.investment-tabs:last-child,
+.invest-content:last-child,
+.network-grid:last-child,
+.quick-amounts:last-child,
+.profile-header:last-child,
+.profile-menu:last-child,
+.eligibility-card:last-child,
+.crypto-balance-card:last-child,
+.liquidate-balance-card:last-child,
+.trading-balance-card:last-child,
+.savings-card:last-child,
+.investment-card:last-child,
+.notification-item:last-child,
+.transaction-item:last-child,
+.goal-item:last-child,
+.investment-holding:last-child,
+.loan-item:last-child,
+.wallet-asset:last-child,
+.crypto-item:last-child,
+.platform-item:last-child,
+.trade-item:last-child,
+.rate-row:last-child,
+.menu-item:last-child,
+.invest-item:last-child,
+.investment-liquidate-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Consistent card padding */
+.wallet-card,
+.savings-card,
+.investment-card,
+.eligibility-card,
+.crypto-balance-card,
+.liquidate-balance-card,
+.trading-balance-card {
+  padding: 24px;
+}
+
+/* ===========================================
+   BASE STYLES
+   =========================================== */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+.app-shell {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg);
+  padding-bottom: 90px;
+}
+
+.hidden { display: none !important; }
+
+/* ===========================================
+   NAVIGATION
+   =========================================== */
+
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: -0.5px;
+}
+
+/* Spacing between header flap and trading section */
+.wallet-header { margin-bottom: 18px; }
+
+/* Card actions flap styling (visible in light/dark) */
+.wallet-header .card-actions {
+  background: rgba(0, 102, 204, 0.08);
+  padding: 12px;
+  border-radius: 8px;
+  margin: 8px 0 4px;
+}
+
+/* Notifications button floating action */
+.ai-chat-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 60px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle, .notification-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.theme-toggle:hover, .notification-btn:hover {
+  background: var(--card-alt);
+  border-color: var(--primary);
+}
+
+.notification-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: var(--danger);
+  border-radius: 50%;
+}
+
+/* ===========================================
+   BOTTOM NAVIGATION
+   =========================================== */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 12px;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  z-index: 100;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-item.active {
+  color: var(--primary);
+  background: rgba(0, 102, 204, 0.1);
+}
+
+.nav-item span {
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+/* ===========================================
+   DASHBOARD
+   =========================================== */
+
+.dashboard-view {
+  padding: 16px;
+}
+
+.user-greeting {
+  margin-bottom: 16px;
+}
+
+.greeting-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+
+.user-greeting h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* Currency Tabs */
+.currency-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.currency-tabs::-webkit-scrollbar { display: none; }
+
+.currency-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 70px;
+  flex-shrink: 0;
+}
+
+.currency-tab .currency-flag {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.currency-tab span:last-child {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* Currency Tab Colors - Active States */
+.currency-tab.active[data-currency="NGN"] {
+  border-color: var(--ngn-color);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.currency-tab.active[data-currency="NGN"] span:last-child { color: var(--ngn-color); }
+
+.currency-tab.active[data-currency="USD"] {
+  border-color: var(--usd-color);
+  background: rgba(0, 102, 204, 0.1);
+}
+
+.currency-tab.active[data-currency="USD"] span:last-child { color: var(--usd-color); }
+
+.currency-tab.active[data-currency="GBP"] {
+  border-color: var(--gbp-color);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.currency-tab.active[data-currency="GBP"] span:last-child { color: var(--gbp-color); }
+
+.currency-tab.active[data-currency="EUR"] {
+  border-color: var(--eur-color);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.currency-tab.active[data-currency="EUR"] span:last-child { color: var(--eur-color); }
+
+.currency-tab.active[data-currency="CRYPTO"] {
+  border-color: var(--crypto-color);
+  background: rgba(247, 147, 26, 0.1);
+}
+
+.currency-tab.active[data-currency="CRYPTO"] span:last-child { color: var(--crypto-color); }
+
+/* Non-active currency tab colors (color-coded icons/text, not just on highlight) */
+.currency-tab[data-currency="NGN"] .currency-flag,
+.currency-tab[data-currency="NGN"] span { color: var(--ngn-color); }
+.currency-tab[data-currency="USD"] .currency-flag,
+.currency-tab[data-currency="USD"] span { color: var(--usd-color); }
+.currency-tab[data-currency="GBP"] .currency-flag,
+.currency-tab[data-currency="GBP"] span { color: var(--gbp-color); }
+.currency-tab[data-currency="EUR"] .currency-flag,
+.currency-tab[data-currency="EUR"] span { color: var(--eur-color); }
+.currency-tab[data-currency="CRYPTO"] .currency-flag,
+.currency-tab[data-currency="CRYPTO"] span { color: var(--crypto-color); }
+
+/* BTC icon coloring across the app to be gold */
+.btc-icon { color: #FFD700; }
+
+/* Main Wallet Card */
+.wallet-card {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  color: white;
+  margin-bottom: 16px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.toggle-balance {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  transition: all 0.2s;
+}
+
+.toggle-balance:hover { background: rgba(255,255,255,0.3); }
+
+.balance-amount {
+  font-size: 2.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.currency-symbol {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.balance-in-naira {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* Quick Actions - Mature Flap */
+.card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 16px;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 12px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.action-btn svg {
+  stroke: white;
+  stroke-width: 2.5;
+}
+
+.action-btn span {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Specific Palettes */
+#btn-deposit {
+  background: linear-gradient(135deg, #10B981, #047857); /* Green */
+}
+
+#btn-send {
+  background: linear-gradient(135deg, #F59E0B, #B45309); /* Orange */
+}
+
+#btn-withdraw {
+  background: linear-gradient(135deg, #EF4444, #B91C1C); /* Red */
+}
+
+/* Dark Mode Adjustments for Flap */
+[data-theme="dark"] .card-actions {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+/* Auth Navigation Buttons */
+.auth-nav {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-right: 8px;
+}
+
+.auth-nav:hover {
+  background: var(--primary);
+  color: white;
+}
+
+[data-theme="dark"] .auth-nav {
+  border-color: var(--primary-light);
+  color: var(--primary-light);
+}
+
+[data-theme="dark"] .auth-nav:hover {
+  background: var(--primary-light);
+  color: #0b1020;
+}
+
+/* ===========================================
+   TRADING ALLOCATION
+   =========================================== */
+
+.trading-allocation {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.allocation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.allocation-header h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.setup-btn {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.allocation-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.allocation-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.allocation-info {
+  min-width: 100px;
+}
+
+.allocation-info span:first-child {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.allocation-amount {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.allocation-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.allocation-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: var(--radius-full);
+  transition: width 0.3s;
+}
+
+.allocation-percent {
+  min-width: 40px;
+  text-align: right;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.total-tradeable {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ===========================================
+   PENDING TRANSACTIONS
+   =========================================== */
+
+.pending-alerts {
+  background: var(--warning-light);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+[data-theme="dark"] .pending-alerts {
+  background: rgba(245, 158, 11, 0.15);
+}
+
+.pending-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.pending-header h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--warning-dark);
+}
+
+.pending-count {
+  background: var(--warning);
+  color: white;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pending-item {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pending-info span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.pending-info strong {
+  font-size: 0.9rem;
+}
+
+.pending-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.halt-btn, .cancel-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.halt-btn {
+  background: var(--warning);
+  color: white;
+}
+
+.cancel-btn {
+  background: var(--danger);
+  color: white;
+}
+
+/* ===========================================
+   SERVICES GRID
+   =========================================== */
+
+.quick-actions {
+  margin-bottom: 16px;
+}
+
+.quick-actions h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.service-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.service-btn:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.service-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.service-btn span {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* Service Colors */
+.airtime-icon { background: linear-gradient(135deg, #F59E0B, #D97706); }
+.data-icon { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+.transfer-icon { background: linear-gradient(135deg, #10B981, #059669); }
+.bills-icon { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+.savings-icon { background: linear-gradient(135deg, #EC4899, #DB2777); }
+.loans-icon { background: linear-gradient(135deg, #06B6D4, #0891B2); }
+.invest-icon { background: linear-gradient(135deg, #10B981, #059669); }
+.crypto-icon { background: linear-gradient(135deg, #F7931A, #E67E00); }
+.currency-icon { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+.trading-icon { background: linear-gradient(135deg, #10B981, #059669); }
+.indices-icon { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+.links-icon { background: linear-gradient(135deg, #EC4899, #DB2777); }
+.pay-icon { background: linear-gradient(135deg, #10B981, #059669); }
+.history-icon { background: linear-gradient(135deg, #F59E0B, #D97706); }
+.exchange-icon { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+.profile-icon { background: linear-gradient(135deg, #6B7280, #4B5563); }
+
+/* ===========================================
+   TRANSACTION LIST
+   =========================================== */
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-header h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.view-all-btn {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.transactions-list, .transactions-full-list {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  gap: 14px;
+  border-bottom: 1px solid var(--border-light);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.transaction-item:last-child { border-bottom: none; }
+.transaction-item:hover { background: var(--card-alt); }
+
+.tx-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tx-icon.credit {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.tx-icon.debit {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.tx-icon.pending {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+[data-theme="dark"] .tx-icon.credit {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+[data-theme="dark"] .tx-icon.debit {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+[data-theme="dark"] .tx-icon.pending {
+  background: rgba(245, 158, 11, 0.2);
+}
+
+.tx-details { flex: 1; min-width: 0; }
+
+.tx-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tx-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.tx-amount {
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.tx-amount.credit { color: var(--success); }
+.tx-amount.debit { color: var(--danger); }
+.tx-amount.pending { color: var(--warning); }
+
+.tx-currency {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-state svg { margin-bottom: 12px; opacity: 0.5; }
+.empty-state p { font-size: 0.9rem; }
+
+/* ===========================================
+   PAGE HEADER
+   =========================================== */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.page-header h1 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.back-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.back-btn:hover {
+  background: var(--card-alt);
+  border-color: var(--primary);
+}
+
+/* ===========================================
+   FORMS
+   =========================================== */
+
+.form-container {
+  padding: 16px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  color: var(--text);
+  transition: all 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.form-group input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Select Dropdown Styling */
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+/* Amount Input */
+.amount-input {
+  display: flex;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.amount-input:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.currency-prefix {
+  padding: 14px 14px;
+  background: var(--card-alt);
+  color: var(--text-secondary);
+  font-weight: 700;
+  border-right: 1px solid var(--border);
+  font-size: 1rem;
+}
+
+.amount-input input {
+  flex: 1;
+  border: none;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.amount-input input:focus { box-shadow: none; }
+
+.fee-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.recipient-info {
+  margin-top: 8px;
+  padding: 12px 14px;
+  background: var(--card-alt);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}
+
+/* ===========================================
+   BUTTONS
+   =========================================== */
+
+.primary-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 102, 204, 0.3);
+}
+
+.secondary-btn {
+  padding: 12px 20px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.secondary-btn:hover {
+  background: var(--card-alt);
+  border-color: var(--text-muted);
+}
+
+.danger-btn {
+  padding: 12px 20px;
+  background: var(--danger);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===========================================
+   NETWORK GRID
+   =========================================== */
+
+.network-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.network-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.network-btn.active {
+  border-color: var(--primary);
+  background: rgba(0, 102, 204, 0.08);
+}
+
+.network-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 0.7rem;
+}
+
+.network-btn span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.network-icon.mtn { background: linear-gradient(135deg, #F59E0B, #D97706); }
+.network-icon.airtel { background: linear-gradient(135deg, #EF4444, #DC2626); }
+.network-icon.glo { background: linear-gradient(135deg, #10B981, #059669); }
+.network-icon.etisalat { background: linear-gradient(135deg, #06B6D4, #0891B2); }
+
+/* ===========================================
+   QUICK AMOUNTS
+   =========================================== */
+
+.quick-amounts {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.quick-amount-btn {
+  flex: 1;
+  padding: 10px 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quick-amount-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ===========================================
+   BILLS CATEGORIES
+   =========================================== */
+
+.bills-categories {
+  display: flex;
+  gap: 10px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.category-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.category-btn.active {
+  border-color: var(--primary);
+  background: rgba(0, 102, 204, 0.08);
+}
+
+.category-btn span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* ===========================================
+   BALANCE CARDS (SAVINGS, INVESTMENT, LOAN, CRYPTO)
+   =========================================== */
+
+.savings-overview,
+.investment-overview,
+.loan-eligibility,
+.crypto-overview,
+.liquidate-overview,
+.trading-overview {
+  padding: 16px;
+}
+
+.savings-card {
+  background: linear-gradient(135deg, #EC4899, #BE185D);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  color: white;
+}
+
+.investment-card {
+  background: linear-gradient(135deg, #10B981, #047857);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  color: white;
+}
+
+.eligibility-card {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  color: white;
+}
+
+.crypto-balance-card {
+  background: linear-gradient(135deg, #F7931A, #E67E00);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  color: white;
+}
+
+.liquidate-balance-card {
+  background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  color: white;
+}
+
+.trading-balance-card {
+  background: linear-gradient(135deg, #10B981, #059669);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  color: white;
+}
+
+.savings-amount,
+.investment-amount,
+.eligibility-amount,
+.crypto-amount,
+.liquidate-amount,
+.trading-amount {
+  font-size: 2.2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.interest-note,
+.returns-note,
+.repay-note,
+.crypto-naira,
+.liquidate-note,
+.trading-percent {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* ===========================================
+   GOALS, INVESTMENTS, LOANS, WALLETS
+   =========================================== */
+
+.savings-goals,
+.my-investments,
+.active-loans,
+.crypto-wallets,
+.crypto-assets {
+  padding: 0 16px 16px;
+}
+
+.savings-goals h3,
+.my-investments h3,
+.active-loans h3,
+.crypto-wallets h3,
+.crypto-assets h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.add-goal-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background: var(--card);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: all 0.2s;
+}
+
+.add-goal-btn:hover {
+  border-color: var(--primary);
+  background: rgba(0, 102, 204, 0.05);
+}
+
+.goals-list,
+.investments-list,
+.loans-list,
+.wallets-list,
+.crypto-list,
+.transactions-full-list {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.goal-item,
+.investment-holding,
+.loan-item,
+.wallet-asset,
+.crypto-item {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-light);
+  transition: background 0.2s;
+}
+
+.goal-item:last-child,
+.investment-holding:last-child,
+.loan-item:last-child,
+.wallet-asset:last-child,
+.crypto-item:last-child,
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+.goal-item:hover,
+.investment-holding:hover,
+.loan-item:hover,
+.wallet-asset:hover,
+.crypto-item:hover {
+  background: var(--card-alt);
+}
+
+.empty-goals,
+.empty-investments,
+.empty-loans,
+.empty-wallets {
+  padding: 30px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Goal Item Details */
+.goal-header,
+.loan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.goal-name,
+.holding-name,
+.loan-amount {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.goal-progress {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.goal-progress-bar {
+  height: 6px;
+  background: rgba(255,255,255,0.2);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.goal-progress-fill {
+  height: 100%;
+  background: white;
+  border-radius: var(--radius-full);
+}
+
+.goal-amounts {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.goal-amounts .current { font-weight: 600; }
+.goal-amounts .target { color: rgba(255,255,255,0.7); }
+
+/* Loan Status */
+.loan-status {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--success);
+}
+
+.loan-details {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 16px;
+}
+
+/* Investment Holding */
+.holding-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 0.8rem;
+  margin-right: 12px;
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.holding-info { flex: 1; }
+.holding-units { font-size: 0.8rem; color: var(--text-muted); }
+.holding-value { text-align: right; }
+.holding-amount { font-weight: 700; font-size: 0.95rem; }
+.holding-return { font-size: 0.8rem; color: var(--success); }
+
+/* ===========================================
+   INVESTMENT TABS
+   =========================================== */
+
+.investment-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 16px;
+  overflow-x: auto;
+}
+
+.invest-tab {
+  padding: 10px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.invest-tab.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* ===========================================
+   INVEST LIST
+   =========================================== */
+
+.invest-content {
+  padding: 0 16px 16px;
+}
+
+.invest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.invest-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.invest-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.invest-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.invest-info h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.invest-info p {
+  font-size: 0.8rem;
+  color: var(--success);
+}
+
+.invest-icon.fund-icon { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+.invest-icon.bfi { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+.invest-icon.stock-icon { background: linear-gradient(135deg, #F59E0B, #D97706); }
+.invest-icon.msft { background: linear-gradient(135deg, #00A2D4, #0088B3); }
+.invest-icon.tbill-icon { background: linear-gradient(135deg, #14B8A6, #0D9488); }
+
+.invest-btn {
+  padding: 10px 18px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.invest-btn:hover { background: var(--primary-dark); }
+
+/* ===========================================
+   CRYPTO
+   =========================================== */
+
+.crypto-actions-bar {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 16px;
+}
+
+.crypto-action-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.crypto-action-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.crypto-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.crypto-icon.btc-icon { background: linear-gradient(135deg, #FFD700, #DAA520); color: #000; }
+.crypto-icon.eth-icon { background: linear-gradient(135deg, #627EEA, #4C6FC9); color: white; }
+.crypto-icon.usdt-icon { background: linear-gradient(135deg, #26A17B, #1F8C6D); color: white; }
+
+.crypto-info { flex: 1; }
+.crypto-info h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 2px; }
+.crypto-info p { font-size: 0.75rem; color: var(--text-muted); }
+
+.crypto-price { text-align: right; }
+.price-value { display: block; font-weight: 700; font-size: 0.9rem; }
+.price-change { font-size: 0.75rem; font-weight: 600; }
+.price-change.positive { color: var(--success); }
+.price-change.negative { color: var(--danger); }
+
+.wallet-details { flex: 1; }
+.wallet-symbol { font-weight: 700; font-size: 0.9rem; }
+.wallet-balance { font-size: 0.75rem; color: var(--text-muted); }
+.wallet-value { text-align: right; }
+.wallet-amount { font-weight: 700; font-size: 0.9rem; }
+.wallet-usd { font-size: 0.75rem; color: var(--text-muted); }
+
+/* ===========================================
+   INDICES
+   =========================================== */
+
+.indices-overview,
+.indices-providers,
+.indices-list-container {
+  padding: 0 16px 16px;
+}
+
+.indices-balance-card,
+.indices-providers,
+.indices-list-container h3 {
+  margin-bottom: 16px;
+}
+
+.indices-balance-card {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  color: white;
+}
+
+.indices-total .card-label {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.indices-amount {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 8px 0 4px;
+}
+
+.indices-naira {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.indices-actions-bar {
+  display: flex;
+  gap: 10px;
+  padding: 0 16px 16px;
+}
+
+.indices-action-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--primary);
+  color: white;
+}
+
+.indices-action-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.indices-providers h3,
+.indices-list-container h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  padding: 0 16px;
+}
+
+.provider-list {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.provider-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.provider-item:last-child { border-bottom: none; }
+
+.provider-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.provider-logo.deriv-logo { background: linear-gradient(135deg, #10B981, #059669); }
+.provider-logo.binance-logo { background: linear-gradient(135deg, #F0B90B, #D4A012); color: #000; }
+
+.provider-info { flex: 1; }
+.provider-info h4 { font-size: 0.9rem; font-weight: 700; }
+.provider-info p { font-size: 0.75rem; color: var(--text-muted); }
+
+.provider-status {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.provider-status.connected { background: var(--success); }
+.provider-status.disconnected { background: var(--danger); }
+
+.indices-list {
+  padding: 0 16px;
+}
+
+.index-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.index-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.index-item:last-child { margin-bottom: 0; }
+
+.index-flag {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.7rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.index-flag.us { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+.index-flag.uk { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+.index-flag.de { background: linear-gradient(135deg, #10B981, #059669); }
+.index-flag.fr { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+.index-flag.eu { background: linear-gradient(135deg, #0066CC, #004499); }
+.index-flag.ch { background: linear-gradient(135deg, #DC2626, #B91C1C); }
+.index-flag.au { background: linear-gradient(135deg, #10B981, #059669); }
+.index-flag.jp { background: linear-gradient(135deg, #DC2626, #B91C1C); }
+.index-flag.hk { background: linear-gradient(135deg, #DC2626, #B91C1C); }
+.index-flag.cn { background: linear-gradient(135deg, #F59E0B, #D97706); }
+.index-flag.in { background: linear-gradient(135deg, #10B981, #059669); }
+.index-flag.br { background: linear-gradient(135deg, #10B981, #059669); }
+.index-flag.za { background: linear-gradient(135deg, #F59E0B, #D97706); }
+.index-flag.nl { background: linear-gradient(135deg, #F97316, #EA580C); }
+.index-flag.es { background: linear-gradient(135deg, #F97316, #EA580C); }
+.index-flag.it { background: linear-gradient(135deg, #10B981, #059669); }
+
+.index-info { flex: 1; }
+.index-info h4 { font-size: 0.95rem; font-weight: 700; }
+.index-info p { font-size: 0.75rem; color: var(--text-muted); }
+
+.index-price {
+  text-align: right;
+}
+
+.index-value {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.index-change {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.index-change.positive { color: var(--success); }
+.index-change.negative { color: var(--danger); }
+
+/* ===========================================
+   TRADING HUB
+   =========================================== */
+
+.platforms-section,
+.allocation-section,
+.pnl-section,
+.trade-history {
+  padding: 0 16px 16px;
+}
+
+.platforms-section h3,
+.allocation-section h3,
+.pnl-section h3,
+.trade-history h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.platform-list {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.platform-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.platform-item:last-child { border-bottom: none; }
+
+.platform-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.platform-icon.mt-icon { background: linear-gradient(135deg, #10B981, #059669); }
+.platform-icon.ctrader { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+.platform-icon.binance-icon { background: linear-gradient(135deg, #F0B90B, #D4A012); color: #000; }
+
+.platform-info { flex: 1; }
+.platform-info h4 { font-size: 0.9rem; font-weight: 700; }
+.platform-info p { font-size: 0.75rem; color: var(--text-muted); }
+
+.platform-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.platform-status.connected {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+}
+
+.connect-btn {
+  padding: 8px 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Allocation Controls */
+.allocation-controls {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.allocation-input-group { margin-bottom: 16px; }
+.allocation-input-group:last-child { margin-bottom: 0; }
+.allocation-input-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.slider-group { display: flex; align-items: center; gap: 12px; }
+.slider-group input[type="range"] {
+  flex: 1;
+  accent-color: var(--primary);
+}
+.slider-group span { min-width: 45px; text-align: right; font-weight: 600; font-size: 0.9rem; }
+.allocation-amount-display { font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; }
+.allocation-warning { color: var(--warning); font-size: 0.8rem; margin-top: 8px; }
+
+/* P&L Summary */
+.pnl-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+
+.pnl-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  text-align: center;
+}
+
+.pnl-label { display: block; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 4px; }
+.pnl-amount { font-size: 1rem; font-weight: 700; }
+.pnl-card.profit .pnl-amount { color: var(--success); }
+.pnl-card.loss .pnl-amount { color: var(--danger); }
+.pnl-card.net .pnl-amount { color: var(--primary); }
+
+/* Trade List */
+.trade-list {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.trade-item {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.trade-item:last-child { border-bottom: none; }
+.trade-info h4 { font-size: 0.9rem; font-weight: 600; }
+.trade-info span { font-size: 0.75rem; color: var(--text-muted); }
+.trade-result { font-weight: 700; font-size: 0.9rem; }
+.trade-result.profit { color: var(--success); }
+.trade-result.loss { color: var(--danger); }
+
+.empty-trades { padding: 30px; text-align: center; color: var(--text-muted); }
+.empty-trades p { font-weight: 600; margin-bottom: 4px; }
+.empty-trades span { font-size: 0.85rem; }
+
+/* ===========================================
+   CURRENCY EXCHANGE
+   =========================================== */
+
+.currency-balances { padding: 16px; }
+.currency-balances h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; }
+
+.balance-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+.balance-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.balance-card .flag { font-size: 1.5rem; margin-bottom: 4px; }
+.balance-card .code { font-size: 0.75rem; color: var(--text-muted); }
+.balance-card .balance { font-size: 1rem; font-weight: 700; margin-top: 4px; }
+
+/* Converter Box */
+.converter-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.converter-from, .converter-to { margin-bottom: 14px; }
+.converter-from label, .converter-to label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.converter-input-group { display: flex; gap: 10px; }
+
+.currency-select {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-alt);
+  font-weight: 700;
+  min-width: 80px;
+  cursor: pointer;
+}
+
+.converter-input-group input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+}
+
+.available-balance {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  display: block;
+}
+
+.swap-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  transition: transform 0.2s;
+}
+
+.swap-btn:hover { transform: rotate(180deg); }
+
+.conversion-rate {
+  text-align: center;
+  margin: 16px 0;
+  font-size: 0.85rem;
+}
+
+.conversion-rate span { display: block; }
+.conversion-rate span:first-child { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
+.rate-fee { color: var(--success); }
+
+/* Exchange Rates Table */
+.exchange-rates-table { padding: 0 16px 16px; }
+.exchange-rates-table h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; }
+
+.rates-table {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.rate-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.rate-row:last-child { border-bottom: none; }
+.rate-row span:first-child { color: var(--text-muted); }
+.rate-row span:last-child { font-weight: 700; color: var(--primary); }
+
+/* ===========================================
+   PROFILE
+   =========================================== */
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 16px;
+  background: var(--card);
+  margin-bottom: 16px;
+}
+
+.avatar-large {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.profile-info h2 { font-size: 1.1rem; font-weight: 700; }
+.profile-info p { font-size: 0.85rem; color: var(--text-muted); }
+
+.profile-menu {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: 0 16px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.menu-item:last-child { border-bottom: none; }
+.menu-item:hover { background: var(--card-alt); }
+.menu-item.logout { color: var(--danger); }
+.menu-item span { flex: 1; text-align: left; }
+
+/* ===========================================
+   PAYMENT METHODS
+   =========================================== */
+
+.payment-methods { margin-bottom: 20px; }
+.payment-methods h3 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.payment-option { margin-bottom: 10px; }
+.payment-option input[type="radio"] { display: none; }
+
+.payment-option label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.payment-option input[type="radio"]:checked + label {
+  border-color: var(--primary);
+  background: rgba(0, 102, 204, 0.08);
+}
+
+.payment-option label svg { color: var(--primary); }
+
+/* ===========================================
+   FILTER TABS
+   =========================================== */
+
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-tab {
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-tab.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* ===========================================
+   TOAST
+   =========================================== */
+
+.toast-container {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: 100%;
+  max-width: 400px;
+  padding: 0 16px;
+}
+
+.toast {
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideIn 0.3s ease;
+  box-shadow: var(--shadow-lg);
+}
+
+.toast.success { background: var(--success); color: white; }
+.toast.error { background: var(--danger); color: white; }
+.toast.warning { background: var(--warning); color: white; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================================
+   MODAL
+   =========================================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  width: 100%;
+  max-width: 360px;
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-content h2 {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.modal-detail {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.modal-detail:last-of-type { border-bottom: none; margin-bottom: 20px; }
+.modal-detail span:first-child { color: var(--text-secondary); }
+.modal-detail span:last-child { font-weight: 600; }
+
+.modal-actions { display: flex; gap: 12px; }
+.modal-actions button { flex: 1; }
+
+.close-modal-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-top: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* ===========================================
+   LIQUIDATION
+   =========================================== */
+
+.investment-liquidate-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.inv-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.inv-name { font-weight: 700; font-size: 0.95rem; }
+.inv-value { font-weight: 700; color: var(--primary); }
+.inv-details { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; }
+.inv-details span { margin-right: 12px; }
+
+.inv-actions { display: flex; gap: 10px; margin-bottom: 12px; }
+.liquidate-amount-input { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.9rem; }
+.liquidate-currency-select { padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.9rem; }
+
+.liquidate-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--danger);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===========================================
+   RESPONSIVE
+   =========================================== */
+
+@media (max-width: 430px) {
+  .services-grid { grid-template-columns: repeat(4, 1fr); }
+  .balance-grid { grid-template-columns: repeat(2, 1fr); }
+  .pnl-summary { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Ensure dropdown visibility in dark mode */
+[data-theme="dark"] .form-group select {
+  background-color: var(--card);
+  color: var(--text);
+}
+
+[data-theme="dark"] .form-group select option {
+  background: var(--card);
+  color: var(--text);
+}
+
+/* Indices view styling */
+.indices-view {
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* Crypto Conversion Modal */
+.convert-type-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.convert-tab {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.convert-tab:hover {
+  border-color: var(--primary);
+}
+
+.convert-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.balance-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.conversion-preview {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.preview-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 0.9rem;
+}
+
+.preview-row:first-child {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.preview-row span:first-child {
+  color: var(--text-muted);
+}
+
+.preview-row span:last-child {
+  font-weight: 600;
+  color: var(--text);
+}
+
+#convert-result-fiat,
+#convert-result-crypto {
+  color: var(--success);
+  font-size: 1.1rem;
+}
+
+[data-theme="dark"] .conversion-preview {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Connections View */
+.connections-view,
+.connections-overview,
+.connections-list-container {
+  padding: 0 16px 16px;
+}
+
+.connections-balance-card,
+.connections-list-container {
+  margin-bottom: 16px;
+}
+
+.connections-balance-card {
+  background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  color: white;
+}
+
+.connections-total .card-label {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.connections-count {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 8px 0 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.connections-label {
+  font-size: 1rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.connections-list-container h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.connections-list {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.connection-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.connection-item:last-child {
+  border-bottom: none;
+}
+
+.connection-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.connection-logo.mt5-logo { background: linear-gradient(135deg, #10B981, #059669); }
+.connection-logo.mt4-logo { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+.connection-logo.deriv-logo { background: linear-gradient(135deg, #10B981, #059669); }
+.connection-logo.binance-logo { background: linear-gradient(135deg, #F0B90B, #D4A012); color: #000; }
+.connection-logo.tradingview-logo { background: linear-gradient(135deg, #3B82F6, #1D4ED8); }
+.connection-logo.okx-logo { background: linear-gradient(135deg, #FFF, #EEE); color: #000; }
+.connection-logo.coinbase-logo { background: linear-gradient(135deg, #0052FF, #0040CC); }
+.connection-logo.kucoin-logo { background: linear-gradient(135deg, #23AF91, #1D8A73); }
+.connection-logo.opay-logo { background: linear-gradient(135deg, #10B981, #059669); }
+.connection-logo.palmpay-logo { background: linear-gradient(135deg, #FF6B35, #F53B00); }
+.connection-logo.kuda-logo { background: linear-gradient(135deg, #6C63FF, #5A52D5); }
+
+.connection-info {
+  flex: 1;
+}
+
+.connection-info h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.connection-info p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.connection-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.connection-status {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.connection-status.connected {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+}
+
+.connection-status.disconnected {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+}
+
+.connection-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.connection-btn.connect {
+  background: var(--primary);
+  color: white;
+}
+
+.connection-btn.connect:hover {
+  background: var(--primary-dark);
+}
+
+.connection-btn.disconnect {
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.connection-btn.disconnect:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* Payment Methods View */
+.payment-view,
+.payment-overview,
+.payment-list-container {
+  padding: 0 16px 16px;
+}
+
+.payment-balance-card,
+.payment-list-container {
+  margin-bottom: 16px;
+}
+
+.payment-balance-card {
+  background: linear-gradient(135deg, #06B6D4, #0891B2);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  color: white;
+}
+
+.payment-total .card-label {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.payment-count {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 8px 0 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.payment-label {
+  font-size: 1rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.payment-actions-bar {
+  display: flex;
+  gap: 12px;
+  padding: 0 16px 16px;
+}
+
+.payment-action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.payment-action-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+}
+
+.payment-list-container h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.cards-list,
+.wallets-linked-list {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.empty-state-card {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-state-card p {
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.empty-state-card small {
+  font-size: 0.75rem;
+}
+
+.card-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.card-item:last-child {
+  border-bottom: none;
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.card-icon.visa { background: linear-gradient(135deg, #1A1F71, #0D1351); }
+.card-icon.mastercard { background: linear-gradient(135deg, #EB001B, #F79E1B); }
+.card-icon.verve { background: linear-gradient(135deg, #10B981, #059669); }
+
+.card-info {
+  flex: 1;
+}
+
+.card-info h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.card-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: monospace;
+  margin-top: 2px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.card-delete {
+  padding: 6px 12px;
+  border: none;
+  border-radius: var(--radius);
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.card-delete:hover {
+  background: var(--danger);
+  color: white;
+}
+
+.wallet-linked-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.wallet-linked-item:last-child {
+  border-bottom: none;
+}
+
+.wallet-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.wallet-icon.opay { background: linear-gradient(135deg, #10B981, #059669); }
+.wallet-icon.palmpay { background: linear-gradient(135deg, #FF6B35, #F53B00); }
+.wallet-icon.kuda { background: linear-gradient(135deg, #6C63FF, #5A52D5); }
+.wallet-icon.moniepoint { background: linear-gradient(135deg, #F59E0B, #D97706); }
+.wallet-icon.access { background: linear-gradient(135deg, #DC2626, #B91C1C); }
+.wallet-icon.gtbank { background: linear-gradient(135deg, #10B981, #059669); }
+.wallet-icon.other { background: linear-gradient(135deg, #6B7280, #4B5563); }
+
+.wallet-info {
+  flex: 1;
+}
+
+.wallet-info h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.wallet-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.indices-info-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--text-muted);
+  padding: 12px 16px;
+  margin: 0 16px 16px;
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+}
+
+.indices-info-banner svg {
+  flex-shrink: 0;
+  color: #8B5CF6;
+}
+
+/* Connection modal */
+.connect-app-content {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.connect-app-content h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.connect-app-content p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.app-preview {
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2rem;
+  font-weight: 700;
+}

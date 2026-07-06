@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prime Wallet</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="top-nav">
+      <div class="nav-brand">
+        <div class="brand-logo">PW</div>
+        <span>Prime Wallet</span>
+      </div>
+    <div class="nav-actions">
+        <button class="auth-nav" id="login-nav" title="Login">Login</button>
+        <button class="auth-nav" id="signup-nav" title="Create account">Sign Up</button>
+        <button class="theme-toggle" id="theme-toggle" title="Toggle theme">
+          <svg id="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg id="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button class="notification-btn" id="notification-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notification-badge" id="notification-badge"></span>
+        </button>
+       </div>
+     </nav>
+
+     <!-- Notification View -->
+     <section class="notifications-view hidden" id="notifications-view">
+       <div class="page-header">
+         <button class="back-btn" id="back-from-notifications">
+           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <polyline points="15 18 9 12 15 6"/>
+           </svg>
+         </button>
+         <h1>Notifications</h1>
+       </div>
+       <div class="notifications-list" id="notifications-list" style="padding: 16px;">
+         <!-- Notification items will be populated here -->
+       </div>
+     </section>
+
+     <!-- Login & Sign Up Views -->
+     <section class="auth-view hidden" id="login-view">
+       <div class="page-header">
+         <button class="back-btn" id="back-from-login">
+           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <polyline points="15 18 9 12 15 6"/>
+           </svg>
+         </button>
+         <h1>Login</h1>
+       </div>
+       <div class="form-container" style="max-width: 420px; margin: 0 auto;">
+         <div class="form-group">
+           <label>Phone Number</label>
+           <input type="tel" id="login-phone" placeholder="+2348000000000"/>
+         </div>
+         <div class="form-group">
+           <label>Password</label>
+           <input type="password" id="login-password" placeholder="Password"/>
+         </div>
+         <button class="primary-btn" id="login-submit">Sign In</button>
+         <button class="secondary-btn" id="login-google" style="margin-top:8px; width:100%">Sign in with Google</button>
+         <p style="text-align:center; margin-top:8px;">Or <a href="#" id="to-signup">create an account</a></p>
+         <p style="text-align:center; margin-top:16px;">
+           <a href="#" id="skip-login">Skip - Continue as Guest</a>
+         </p>
+       </div>
+     </section>
+
+     <section class="auth-view hidden" id="signup-view">
+       <div class="page-header">
+         <button class="back-btn" id="back-from-signup">
+           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <polyline points="15 18 9 12 15 6"/>
+           </svg>
+         </button>
+         <h1>Create Account</h1>
+       </div>
+       <div class="form-container" style="max-width: 420px; margin: 0 auto;">
+         <div class="form-group">
+           <label>Phone Number</label>
+           <input type="tel" id="signup-phone" placeholder="+2348000000000"/>
+         </div>
+         <div class="form-group">
+           <label>Password</label>
+           <input type="password" id="signup-password" placeholder="Password"/>
+         </div>
+         <div class="form-group">
+           <label>Confirm Password</label>
+           <input type="password" id="signup-password2" placeholder="Confirm Password"/>
+         </div>
+         <button class="primary-btn" id="signup-submit">Create Account</button>
+         <button class="secondary-btn" id="signup-google" style="margin-top:8px; width:100%">Sign up with Google</button>
+         <p style="text-align:center; margin-top:8px;">Have an account? <a href="#" id="to-login">Sign in</a></p>
+         <p style="text-align:center; margin-top:16px;">
+           <a href="#" id="skip-signup">Skip - Continue as Guest</a>
+         </p>
+       </div>
+     </section>
+
+    <main class="main-content" id="main-view">
+      <!-- Dashboard View -->
+      <section class="dashboard-view" id="dashboard-view">
+        <header class="wallet-header">
+          <div class="user-greeting">
+            <p class="greeting-text">Good morning</p>
+            <h1 id="user-name">Guest User</h1>
+          </div>
+          
+          <!-- Multi-Currency Wallet Overview -->
+          <div class="multi-currency-overview">
+            <div class="currency-tabs">
+              <button class="currency-tab ngn active" data-currency="NGN">
+                <span class="currency-flag">🇳🇬</span>
+                <span>NGN</span>
+              </button>
+              <button class="currency-tab usd" data-currency="USD">
+                <span class="currency-flag">🇺🇸</span>
+                <span>USD</span>
+              </button>
+              <button class="currency-tab gbp" data-currency="GBP">
+                <span class="currency-flag">🇬🇧</span>
+                <span>GBP</span>
+              </button>
+              <button class="currency-tab eur" data-currency="EUR">
+                <span class="currency-flag">🇪🇺</span>
+                <span>EUR</span>
+              </button>
+              <button class="currency-tab crypto" data-currency="CRYPTO">
+                <span class="currency-flag">₿</span>
+                <span>Crypto</span>
+              </button>
+            </div>
+            <div class="wallet-card">
+              <div class="card-top">
+                <span class="card-label" id="current-currency-label">Total NGN Balance</span>
+                <button class="toggle-balance" id="toggle-balance">
+                  <svg id="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="balance-amount">
+                <span class="currency-symbol" id="balance-symbol">₦</span>
+                <span id="balance-amount" class="amount">0.00</span>
+              </div>
+              <p class="balance-in-naira" id="balance-in-naira">≈ ₦0.00</p>
+            </div>
+           </div>
+           
+           <div class="card-actions">
+            <button class="action-btn" id="btn-deposit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <polyline points="19 12 12 19 5 12"/>
+              </svg>
+              <span>Fund</span>
+            </button>
+            <button class="action-btn" id="btn-send">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+              <span>Send</span>
+            </button>
+            <button class="action-btn" id="btn-withdraw">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"/>
+                <polyline points="5 12 12 5 19 12"/>
+              </svg>
+              <span>Withdraw</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Trading Allocation Bar -->
+        <section class="trading-allocation">
+          <div class="allocation-header">
+            <h3>Trading Capital</h3>
+            <button class="setup-btn" id="setup-trading">Configure</button>
+          </div>
+          <div class="allocation-bars">
+            <div class="allocation-item">
+              <div class="allocation-info">
+                <span>MT5/MT4</span>
+                <span class="allocation-amount" id="mt5-amount">$0.00</span>
+              </div>
+              <div class="allocation-bar">
+                <div class="allocation-fill" id="mt5-bar" style="width: 0%"></div>
+              </div>
+              <span class="allocation-percent" id="mt5-percent">0%</span>
+            </div>
+            <div class="allocation-item">
+              <div class="allocation-info">
+                <span>Other Platforms</span>
+                <span class="allocation-amount" id="other-amount">$0.00</span>
+              </div>
+              <div class="allocation-bar">
+                <div class="allocation-fill" id="other-bar" style="width: 0%"></div>
+              </div>
+              <span class="allocation-percent" id="other-percent">0%</span>
+            </div>
+          </div>
+          <p class="total-tradeable" id="total-tradeable">Tradeable Balance: $0.00 (0% of USD)</p>
+        </section>
+
+        <!-- Pending Transactions Alert -->
+        <section class="pending-alerts hidden" id="pending-alerts">
+          <div class="pending-header">
+            <h3>⚠️ Pending Transactions</h3>
+            <span class="pending-count" id="pending-count">0</span>
+          </div>
+          <div class="pending-list" id="pending-list"></div>
+        </section>
+
+        <section class="quick-actions">
+          <h2>Services</h2>
+          <div class="services-grid">
+            <button class="service-btn" data-service="airtime">
+              <div class="service-icon airtime-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                  <line x1="12" y1="18" x2="12.01" y2="18"/>
+                </svg>
+              </div>
+              <span>Airtime</span>
+            </button>
+            <button class="service-btn" data-service="data">
+              <div class="service-icon data-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4.56 16h14.88a3 3 0 0 0 3-2.68L20 3H4v11l2.56 10.32A3 3 0 0 0 4.56 16z"/>
+                </svg>
+              </div>
+              <span>Data</span>
+            </button>
+            <button class="service-btn" data-service="transfer">
+              <div class="service-icon transfer-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 1l4 4-4 4"/>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                  <path d="M7 23l-4-4 4-4"/>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                </svg>
+              </div>
+              <span>Transfer</span>
+            </button>
+            <button class="service-btn" data-service="bills">
+              <div class="service-icon bills-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+              </div>
+              <span>Bills</span>
+            </button>
+            <button class="service-btn" data-service="savings">
+              <div class="service-icon savings-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/>
+                  <path d="M2 9v1c0 1.1.9 2 2 2h1"/>
+                  <circle cx="16" cy="11" r="1"/>
+                </svg>
+              </div>
+              <span>Savings</span>
+            </button>
+            <button class="service-btn" data-service="invest">
+              <div class="service-icon invest-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                  <polyline points="17 6 23 6 23 12"/>
+                </svg>
+              </div>
+              <span>Invest</span>
+            </button>
+            <button class="service-btn" data-service="crypto">
+              <div class="service-icon crypto-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <span>Crypto</span>
+            </button>
+            <button class="service-btn" data-service="indices">
+              <div class="service-icon indices-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10"/>
+                  <line x1="12" y1="20" x2="12" y2="4"/>
+                  <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+              </div>
+              <span>Indices</span>
+            </button>
+            <button class="service-btn" data-service="links">
+              <div class="service-icon links-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+              </div>
+              <span>Links</span>
+            </button>
+            <button class="service-btn" data-service="pay">
+              <div class="service-icon pay-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                  <line x1="1" y1="10" x2="23" y2="10"/>
+                </svg>
+              </div>
+              <span>Pay</span>
+            </button>
+            <button class="service-btn" data-service="loans">
+              <div class="service-icon loans-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+              </div>
+              <span>Loans</span>
+            </button>
+            <button class="service-btn" data-service="history">
+              <div class="service-icon history-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 4 23 10 17 10"/>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                </svg>
+              </div>
+              <span>History</span>
+            </button>
+            <button class="service-btn" data-service="exchange">
+              <div class="service-icon exchange-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="17 1 21 5 17 9"/>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                  <polyline points="7 23 3 19 7 15"/>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                </svg>
+              </div>
+              <span>Exchange</span>
+            </button>
+            <button class="service-btn" data-service="profile">
+              <div class="service-icon profile-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+              </div>
+              <span>Profile</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="recent-transactions">
+          <div class="section-header">
+            <h2>Recent Transactions</h2>
+            <button class="view-all-btn" id="view-all-transactions">View All</button>
+          </div>
+          <div class="transactions-list" id="transactions-list">
+            <div class="empty-state">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+              <p>No transactions yet</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Transfer View -->
+      <section class="transfer-view hidden" id="transfer-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-transfer">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Send Money</h1>
+        </header>
+        <div class="form-container">
+          <div class="form-group">
+            <label>Send From Currency</label>
+            <select id="transfer-currency">
+              <option value="NGN">🇳🇬 Nigerian Naira (NGN)</option>
+              <option value="USD">🇺🇸 US Dollar (USD)</option>
+              <option value="GBP">🇬🇧 British Pound (GBP)</option>
+              <option value="EUR">🇪🇺 Euro (EUR)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Recipient Account</label>
+            <input type="text" id="recipient-account" placeholder="Enter account number">
+            <div class="recipient-info" id="recipient-info"></div>
+          </div>
+          <div class="form-group">
+            <label>Select Bank</label>
+            <select id="select-bank">
+              <option value="">Choose bank</option>
+              <option value="opay">Opay</option>
+              <option value="gtbank">GTBank</option>
+              <option value="firstbank">First Bank</option>
+              <option value="uba">UBA</option>
+              <option value="zenith">Zenith Bank</option>
+              <option value="access">Access Bank</option>
+              <option value=" Sterling">Sterling Bank</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Amount</label>
+            <div class="amount-input">
+              <span class="currency-prefix" id="transfer-currency-prefix">₦</span>
+              <input type="number" id="transfer-amount" placeholder="0.00" min="50">
+            </div>
+            <p class="fee-note" id="transfer-fee-note">Transfer fee: ₦10.00</p>
+          </div>
+          <div class="form-group">
+            <label>Remark (Optional)</label>
+            <input type="text" id="transfer-remark" placeholder="What's this for?">
+          </div>
+          <button class="primary-btn" id="confirm-transfer-btn">Continue</button>
+        </div>
+      </section>
+
+      <!-- Currency Exchange View -->
+      <section class="currency-view hidden" id="currency-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-currency">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Currency Exchange</h1>
+        </header>
+        
+        <div class="currency-balances">
+          <h3>Your Balances</h3>
+          <div class="balance-grid">
+            <div class="balance-card">
+              <span class="flag">🇳🇬</span>
+              <span class="code">NGN</span>
+              <span class="balance" id="ex-ngn">₦10,000.00</span>
+            </div>
+            <div class="balance-card">
+              <span class="flag">🇺🇸</span>
+              <span class="code">USD</span>
+              <span class="balance" id="ex-usd">$50.00</span>
+            </div>
+            <div class="balance-card">
+              <span class="flag">🇬🇧</span>
+              <span class="code">GBP</span>
+              <span class="balance" id="ex-gbp">£25.00</span>
+            </div>
+            <div class="balance-card">
+              <span class="flag">🇪🇺</span>
+              <span class="code">EUR</span>
+              <span class="balance" id="ex-eur">€30.00</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-container">
+          <h3>Convert Currency</h3>
+          <div class="converter-box">
+            <div class="converter-from">
+              <label>From</label>
+              <div class="converter-input-group">
+                <select id="convert-from" class="currency-select">
+                  <option value="NGN">NGN</option>
+                  <option value="USD">USD</option>
+                  <option value="GBP">GBP</option>
+                  <option value="EUR">EUR</option>
+                </select>
+                <input type="number" id="convert-amount" placeholder="Enter amount">
+              </div>
+              <span class="available-balance" id="from-balance">Available: ₦10,000.00</span>
+            </div>
+            
+            <button class="swap-btn" id="swap-currency">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="17 1 21 5 17 9"/>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                <polyline points="7 23 3 19 7 15"/>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+              </svg>
+            </button>
+            
+            <div class="converter-to">
+              <label>To</label>
+              <div class="converter-input-group">
+                <select id="convert-to" class="currency-select">
+                  <option value="USD" selected>USD</option>
+                  <option value="NGN">NGN</option>
+                  <option value="GBP">GBP</option>
+                  <option value="EUR">EUR</option>
+                </select>
+                <input type="number" id="converted-result" placeholder="0.00" readonly>
+              </div>
+              <span class="available-balance" id="to-balance">Available: $50.00</span>
+            </div>
+          </div>
+          
+          <div class="conversion-rate">
+            <span id="conversion-rate-display">1 USD = 1,500 NGN</span>
+            <span class="rate-fee">Exchange fee: 0.5%</span>
+          </div>
+          
+          <button class="primary-btn" id="execute-conversion">Convert Currency</button>
+        </div>
+        
+        <div class="exchange-rates-table">
+          <h3>Live Exchange Rates</h3>
+          <div class="rates-table" id="rates-table">
+            <div class="rate-row"><span>USD/NGN</span><span>1,500.00</span></div>
+            <div class="rate-row"><span>EUR/NGN</span><span>1,650.00</span></div>
+            <div class="rate-row"><span>GBP/NGN</span><span>1,900.00</span></div>
+            <div class="rate-row"><span>EUR/USD</span><span>1.10</span></div>
+            <div class="rate-row"><span>GBP/USD</span><span>1.27</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trading Hub View -->
+      <section class="trading-view hidden" id="trading-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-trading">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Trading Hub</h1>
+        </header>
+        
+        <div class="trading-overview">
+          <div class="trading-balance-card">
+            <span class="card-label">Total Trading Capital</span>
+            <div class="trading-amount">
+              <span class="currency">$</span>
+              <span id="trading-capital">0.00</span>
+            </div>
+            <p class="trading-percent">0% of total USD balance</p>
+          </div>
+        </div>
+        
+        <div class="platforms-section">
+          <h3>Connected Platforms</h3>
+          <div class="platform-list">
+            <div class="platform-item">
+              <div class="platform-icon mt-icon">MT5</div>
+              <div class="platform-info">
+                <h4>MetaTrader 5</h4>
+                <p>Forex & CFD Trading</p>
+              </div>
+              <div class="platform-status connected">Connected</div>
+            </div>
+            <div class="platform-item">
+              <div class="platform-icon mt-icon">MT4</div>
+              <div class="platform-info">
+                <h4>MetaTrader 4</h4>
+                <p>Forex Trading</p>
+              </div>
+              <button class="connect-btn">Connect</button>
+            </div>
+            <div class="platform-item">
+              <div class="platform-icon ctrader">CT</div>
+              <div class="platform-info">
+                <h4>cTrader</h4>
+                <p>Forex & Metals</p>
+              </div>
+              <button class="connect-btn">Connect</button>
+            </div>
+            <div class="platform-item">
+              <div class="platform-icon binance-icon">BN</div>
+              <div class="platform-info">
+                <h4>Binance</h4>
+                <p>Crypto Trading</p>
+              </div>
+              <button class="connect-btn">Connect</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="allocation-section">
+          <h3>Capital Allocation</h3>
+          <div class="allocation-controls">
+            <div class="allocation-input-group">
+              <label>MT5 Allocation</label>
+              <div class="slider-group">
+                <input type="range" id="mt5-slider" min="0" max="100" value="0">
+                <span id="mt5-slider-value">0%</span>
+              </div>
+              <span class="allocation-amount-display" id="mt5-usd-amount">$0.00</span>
+            </div>
+            <div class="allocation-input-group">
+              <label>Other Platforms</label>
+              <div class="slider-group">
+                <input type="range" id="other-slider" min="0" max="100" value="0">
+                <span id="other-slider-value">0%</span>
+              </div>
+              <span class="allocation-amount-display" id="other-usd-amount">$0.00</span>
+            </div>
+            <p class="allocation-warning" id="allocation-warning"></p>
+          </div>
+          <button class="primary-btn" id="update-allocation">Update Allocation</button>
+        </div>
+        
+        <div class="pnl-section">
+          <h3>Profit & Loss Tracking</h3>
+          <div class="pnl-summary">
+            <div class="pnl-card profit">
+              <span class="pnl-label">Total Profit</span>
+              <span class="pnl-amount" id="total-profit">$0.00</span>
+            </div>
+            <div class="pnl-card loss">
+              <span class="pnl-label">Total Loss</span>
+              <span class="pnl-amount" id="total-loss">$0.00</span>
+            </div>
+            <div class="pnl-card net">
+              <span class="pnl-label">Net P&L</span>
+              <span class="pnl-amount" id="net-pnl">$0.00</span>
+            </div>
+          </div>
+          <button class="secondary-btn" id="sync-trades">Sync Trades from MT5</button>
+        </div>
+        
+        <div class="trade-history">
+          <h3>Recent Trade Activity</h3>
+          <div class="trade-list" id="trade-list">
+            <div class="empty-trades">
+              <p>No trade activity yet</p>
+              <span>Connect MT5/MT4 to start tracking</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Investment Liquidation View -->
+      <section class="liquidation-view hidden" id="liquidation-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-liquidation">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Liquidate Investments</h1>
+        </header>
+        
+        <div class="liquidate-overview">
+          <div class="liquidate-balance-card">
+            <span class="card-label">Total Portfolio Value</span>
+            <div class="liquidate-amount">
+              <span class="currency">₦</span>
+              <span id="portfolio-value">0.00</span>
+            </div>
+            <p class="liquidate-note">Convert to any currency</p>
+          </div>
+        </div>
+        
+        <div class="form-container">
+          <h3>Select Investment to Liquidate</h3>
+          <div class="investment-list" id="liquidate-list">
+            <div class="investment-liquidate-item">
+              <div class="inv-header">
+                <span class="inv-name">Anchor Growth Fund</span>
+                <span class="inv-value">₦50,000.00</span>
+              </div>
+              <div class="inv-details">
+                <span>Return: +18.5%</span>
+                <span>Units: 250</span>
+              </div>
+              <div class="inv-actions">
+                <input type="number" placeholder="Amount to liquidate" class="liquidate-amount-input">
+                <select class="liquidate-currency-select">
+                  <option value="NGN">NGN</option>
+                  <option value="USD">USD</option>
+                  <option value="GBP">GBP</option>
+                  <option value="EUR">EUR</option>
+                </select>
+              </div>
+              <button class="liquidate-btn" data-invest="agr">Liquidate</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Airtime View -->
+      <section class="airtime-view hidden" id="airtime-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-airtime">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Buy Airtime</h1>
+        </header>
+        <div class="form-container">
+          <div class="form-group">
+            <label>Select Network</label>
+            <div class="network-grid">
+              <button class="network-btn active" data-network="mtn">
+                <div class="network-icon mtn">MTN</div>
+                <span>MTN</span>
+              </button>
+              <button class="network-btn" data-network="airtel">
+                <div class="network-icon airtel">AIR</div>
+                <span>Airtel</span>
+              </button>
+              <button class="network-btn" data-network="glo">
+                <div class="network-icon glo">GLO</div>
+                <span>Glo</span>
+              </button>
+              <button class="network-btn" data-network="9mobile">
+                <div class="network-icon etisalat">9MO</div>
+                <span>9mobile</span>
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="airtime-phone" placeholder="080XXXXXXXX" maxlength="11">
+          </div>
+          <div class="form-group">
+            <label>Amount (NGN)</label>
+            <div class="amount-input">
+              <span class="currency-prefix">₦</span>
+              <input type="number" id="airtime-amount" placeholder="0.00" min="50">
+            </div>
+          </div>
+          <div class="quick-amounts">
+            <button class="quick-amount-btn" data-amount="100">₦100</button>
+            <button class="quick-amount-btn" data-amount="200">₦200</button>
+            <button class="quick-amount-btn" data-amount="500">₦500</button>
+            <button class="quick-amount-btn" data-amount="1000">₦1000</button>
+          </div>
+          <button class="primary-btn" id="buy-airtime-btn">Buy Airtime</button>
+        </div>
+      </section>
+
+      <!-- Data View -->
+      <section class="data-view hidden" id="data-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-data">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Buy Data</h1>
+        </header>
+        <div class="form-container">
+          <div class="form-group">
+            <label>Select Network</label>
+            <div class="network-grid">
+              <button class="network-btn active" data-network="mtn">
+                <div class="network-icon mtn">MTN</div>
+                <span>MTN</span>
+              </button>
+              <button class="network-btn" data-network="airtel">
+                <div class="network-icon airtel">AIR</div>
+                <span>Airtel</span>
+              </button>
+              <button class="network-btn" data-network="glo">
+                <div class="network-icon glo">GLO</div>
+                <span>Glo</span>
+              </button>
+              <button class="network-btn" data-network="9mobile">
+                <div class="network-icon etisalat">9MO</div>
+                <span>9mobile</span>
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="data-phone" placeholder="080XXXXXXXX" maxlength="11">
+          </div>
+          <div class="form-group">
+            <label>Select Data Plan</label>
+            <select id="data-plan-select">
+              <option value="">Choose data plan</option>
+              <option value="100/50" data-amount="100" data-size="50MB">50MB - ₦100</option>
+              <option value="200/100" data-amount="200" data-size="100MB">100MB - ₦200</option>
+              <option value="500/350" data-amount="500" data-size="350MB">350MB - ₦500</option>
+              <option value="1000/750" data-amount="1000" data-size="750MB">750MB - ₦1,000</option>
+              <option value="1500/1.5" data-amount="1500" data-size="1.5GB">1.5GB - ₦1,500</option>
+              <option value="5000/6" data-amount="5000" data-size="6GB">6GB - ₦5,000</option>
+              <option value="10000/10" data-amount="10000" data-size="10GB">10GB - ₦10,000</option>
+            </select>
+          </div>
+          <button class="primary-btn" id="buy-data-btn">Buy Data</button>
+        </div>
+      </section>
+
+      <!-- Bills View -->
+      <section class="bills-view hidden" id="bills-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-bills">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Pay Bills</h1>
+        </header>
+        <div class="bills-categories">
+          <button class="category-btn active" data-category="electricity">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <span>Electricity</span>
+          </button>
+          <button class="category-btn" data-category="tv">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/>
+              <polyline points="17 2 12 7 7 2"/>
+            </svg>
+            <span>TV</span>
+          </button>
+        </div>
+        <div class="form-container">
+          <div id="electricity-form" class="bill-form">
+            <div class="form-group">
+              <label>Disco Company</label>
+              <select id="disco-select">
+                <option value="">Select provider</option>
+                <option value="ikedc">Ikeja Electric (IKEDC)</option>
+                <option value="ekedc">Eko Electric (EKEDC)</option>
+                <option value="aedc">Abuja Electric (AEDC)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Meter Number</label>
+              <input type="text" id="meter-number" placeholder="Enter meter number">
+            </div>
+            <div class="form-group">
+              <label>Amount (NGN)</label>
+              <div class="amount-input">
+                <span class="currency-prefix">₦</span>
+                <input type="number" id="electricity-amount" placeholder="0.00" min="1000">
+              </div>
+            </div>
+          </div>
+          <div id="tv-form" class="bill-form hidden">
+            <div class="form-group">
+              <label>TV Provider</label>
+              <select id="tv-provider">
+                <option value="">Select provider</option>
+                <option value="dstv">DStv</option>
+                <option value="gotv">GOtv</option>
+                <option value="startimes">StarTimes</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Smartcard Number</label>
+              <input type="text" id="smartcard-number" placeholder="Enter smartcard number">
+            </div>
+            <div class="form-group">
+              <label>Package</label>
+              <select id="tv-package">
+                <option value="">Select package</option>
+                <option value="dstv-padi">DStv Padi - ₦2,500</option>
+                <option value="dstv-confam">DStv Confam - ₦4,600</option>
+                <option value="dstv-premium">DStv Premium - ₦18,400</option>
+              </select>
+            </div>
+          </div>
+          <button class="primary-btn" id="pay-bill-btn">Pay Bill</button>
+        </div>
+      </section>
+
+      <!-- Savings View -->
+      <section class="savings-view hidden" id="savings-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-savings">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Savings</h1>
+        </header>
+        <div class="savings-overview">
+          <div class="savings-card">
+            <span class="card-label">Total Savings</span>
+            <div class="savings-amount">
+              <span class="currency">₦</span>
+              <span id="savings-balance">0.00</span>
+            </div>
+            <p class="interest-note">Interest earned: <span id="interest-earned">₦0.00</span></p>
+          </div>
+        </div>
+        <div class="savings-goals">
+          <h3>Savings Goals</h3>
+          <button class="add-goal-btn" id="add-goal-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Create New Goal
+          </button>
+          <div class="goals-list" id="goals-list">
+            <div class="empty-goals"><p>No savings goals yet</p></div>
+          </div>
+        </div>
+        <div class="form-container" id="create-goal-form" style="display: none;">
+          <h3>Create Savings Goal</h3>
+          <div class="form-group">
+            <label>Goal Name</label>
+            <input type="text" id="goal-name" placeholder="e.g., New Phone, Vacation">
+          </div>
+          <div class="form-group">
+            <label>Target Amount</label>
+            <div class="amount-input">
+              <span class="currency-prefix">₦</span>
+              <input type="number" id="goal-amount" placeholder="0.00" min="1000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Target Date</label>
+            <input type="date" id="goal-date">
+          </div>
+          <button class="primary-btn" id="create-goal-btn">Create Goal</button>
+        </div>
+      </section>
+
+      <!-- Investment View -->
+      <section class="invest-view hidden" id="invest-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-invest">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Invest</h1>
+        </header>
+        <div class="investment-overview">
+          <div class="investment-card">
+            <span class="card-label">Total Investments</span>
+            <div class="investment-amount">
+              <span class="currency">₦</span>
+              <span id="investment-balance">0.00</span>
+            </div>
+            <p class="returns-note">Total Returns: <span id="total-returns">+₦0.00</span></p>
+          </div>
+        </div>
+        <div class="investment-tabs">
+          <button class="invest-tab active" data-invest="funds">Mutual Funds</button>
+          <button class="invest-tab" data-invest="stocks">Stocks</button>
+          <button class="invest-tab" data-invest="treasury">Treasury</button>
+          <button class="invest-tab" data-invest="liquidate">Liquidate</button>
+        </div>
+        <div class="invest-content" id="funds-content">
+          <div class="invest-list">
+            <div class="invest-item" data-fund="agr">
+              <div class="invest-header">
+                <div class="invest-icon fund-icon">AG</div>
+                <div class="invest-info">
+                  <h4>Anchor Growth Fund</h4>
+                  <p>+18.5% return</p>
+                </div>
+              </div>
+              <button class="invest-btn" data-invest-btn="agr">Invest</button>
+            </div>
+            <div class="invest-item" data-fund="bfi">
+              <div class="invest-header">
+                <div class="invest-icon fund-icon bfi">BF</div>
+                <div class="invest-info">
+                  <h4>Benchmark Fixed Income</h4>
+                  <p>+12.3% return</p>
+                </div>
+              </div>
+              <button class="invest-btn" data-invest-btn="bfi">Invest</button>
+            </div>
+          </div>
+        </div>
+        <div class="invest-content hidden" id="stocks-content">
+          <div class="invest-list">
+            <div class="invest-item" data-stock="aapl">
+              <div class="invest-header">
+                <div class="invest-icon stock-icon">AP</div>
+                <div class="invest-info">
+                  <h4>Apple Inc. (AAPL)</h4>
+                  <p>$178.50</p>
+                </div>
+              </div>
+              <button class="invest-btn" data-invest-btn="aapl">Buy</button>
+            </div>
+            <div class="invest-item" data-stock="msft">
+              <div class="invest-header">
+                <div class="invest-icon stock-icon msft">MS</div>
+                <div class="invest-info">
+                  <h4>Microsoft (MSFT)</h4>
+                  <p>$378.90</p>
+                </div>
+              </div>
+              <button class="invest-btn" data-invest-btn="msft">Buy</button>
+            </div>
+          </div>
+        </div>
+        <div class="invest-content hidden" id="treasury-content">
+          <div class="invest-list">
+            <div class="invest-item" data-tbill="91d">
+              <div class="invest-header">
+                <div class="invest-icon tbill-icon">91</div>
+                <div class="invest-info">
+                  <h4>91-Day Treasury Bill</h4>
+                  <p>+8.5% p.a.</p>
+                </div>
+              </div>
+              <button class="invest-btn" data-invest-btn="91d">Buy</button>
+            </div>
+            <div class="invest-item" data-tbill="365d">
+              <div class="invest-header">
+                <div class="invest-icon tbill-icon">36</div>
+                <div class="invest-info">
+                  <h4>364-Day Treasury Bill</h4>
+                  <p>+10.8% p.a.</p>
+                </div>
+              </div>
+              <button class="invest-btn" data-invest-btn="365d">Buy</button>
+            </div>
+          </div>
+        </div>
+        <div class="invest-content hidden" id="liquidate-content">
+          <p style="padding: 20px; text-align: center; color: var(--text-muted);">Select investments above to liquidate</p>
+          <button class="primary-btn" id="open-liquidation" style="margin: 0 20px 20px;">View All Investments</button>
+        </div>
+        <div class="my-investments">
+          <h3>My Portfolio</h3>
+          <div class="investments-list" id="investments-list">
+            <div class="empty-investments"><p>No investments yet</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Crypto View -->
+      <section class="crypto-view hidden" id="crypto-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-crypto">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Crypto</h1>
+        </header>
+        <div class="crypto-overview">
+          <div class="crypto-balance-card">
+            <div class="crypto-total">
+              <span class="card-label">Crypto Balance</span>
+              <div class="crypto-amount">
+                <span class="currency">$</span>
+                <span id="crypto-balance">0.00</span>
+              </div>
+              <p class="crypto-naira">≈ ₦<span id="crypto-naira">0.00</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="crypto-actions-bar">
+          <button class="crypto-action-btn" data-crypto-action="buy">Buy</button>
+          <button class="crypto-action-btn" data-crypto-action="sell">Sell</button>
+          <button class="crypto-action-btn" data-crypto-action="convert">Convert</button>
+          <button class="crypto-action-btn" data-crypto-action="send">Send</button>
+        </div>
+        <div class="crypto-list-container">
+          <h3>Supported Assets</h3>
+          <div class="crypto-list" id="crypto-list"></div>
+        </div>
+        <div class="crypto-wallets">
+          <h3>My Wallets</h3>
+          <div class="wallets-list" id="wallets-list">
+            <div class="empty-wallets"><p>No crypto assets yet</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Indices View -->
+      <section class="indices-view hidden" id="indices-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-indices">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Indices</h1>
+        </header>
+        <div class="indices-overview">
+          <div class="indices-balance-card">
+            <div class="indices-total">
+              <span class="card-label">Indices Portfolio</span>
+              <div class="indices-amount">
+                <span class="currency">$</span>
+                <span id="indices-balance">0.00</span>
+              </div>
+              <p class="indices-naira">≈ ₦<span id="indices-naira">0.00</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="indices-info-banner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <span>Trade indices via connected apps. Transactions sync automatically.</span>
+        </div>
+        <div class="indices-list-container">
+          <h3>Market Indices</h3>
+          <div class="indices-list" id="indices-list"></div>
+        </div>
+      </section>
+
+      <!-- Connections View -->
+      <section class="connections-view hidden" id="connections-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-connections">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Connections</h1>
+        </header>
+        <div class="connections-overview">
+          <div class="connections-balance-card">
+            <div class="connections-total">
+              <span class="card-label">Connected Apps</span>
+              <div class="connections-count">
+                <span id="connected-count">0</span>
+                <span class="connections-label">Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="connections-list-container">
+          <h3>Trading Platforms</h3>
+          <div class="connections-list" id="connections-trading-list"></div>
+        </div>
+        <div class="connections-list-container">
+          <h3>Exchange Platforms</h3>
+          <div class="connections-list" id="connections-exchange-list"></div>
+        </div>
+        <div class="connections-list-container">
+          <h3>Wallets</h3>
+          <div class="connections-list" id="connections-wallets-list"></div>
+        </div>
+      </section>
+
+      <!-- Payment Methods View -->
+      <section class="payment-view hidden" id="payment-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-payment">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Payment Methods</h1>
+        </header>
+        <div class="payment-overview">
+          <div class="payment-balance-card">
+            <div class="payment-total">
+              <span class="card-label">Saved Methods</span>
+              <div class="payment-count">
+                <span id="payment-methods-count">0</span>
+                <span class="payment-label">Cards & Wallets</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="payment-actions-bar">
+          <button class="payment-action-btn" id="add-card-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+            Add Card
+          </button>
+          <button class="payment-action-btn" id="add-wallet-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 4H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/>
+              <path d="M1 10h22"/>
+            </svg>
+            Add Wallet
+          </button>
+        </div>
+        <div class="payment-list-container">
+          <h3>Bank Cards</h3>
+          <div class="cards-list" id="cards-list">
+            <div class="empty-state-card">
+              <p>No cards added yet</p>
+              <small>Add a card to fund your wallet instantly</small>
+            </div>
+          </div>
+        </div>
+        <div class="payment-list-container">
+          <h3>Linked Wallets</h3>
+          <div class="wallets-linked-list" id="wallets-linked-list">
+            <div class="empty-state-card">
+              <p>No wallets linked yet</p>
+              <small>Link other wallets to transfer funds</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add Card Modal -->
+      <div class="modal-overlay hidden" id="add-card-modal">
+        <div class="modal-content">
+          <h2>Add Bank Card</h2>
+          <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+          </div>
+          <div class="form-group">
+            <label>Cardholder Name</label>
+            <input type="text" id="card-holder" placeholder="John Doe">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry</label>
+              <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="password" id="card-cvv" placeholder="123" maxlength="4">
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="secondary-btn" id="cancel-add-card">Cancel</button>
+            <button class="primary-btn" id="confirm-add-card">Add Card</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Wallet Modal -->
+      <div class="modal-overlay hidden" id="add-wallet-modal">
+        <div class="modal-content">
+          <h2>Link Wallet</h2>
+          <div class="form-group">
+            <label>Wallet Provider</label>
+            <select id="wallet-provider">
+              <option value="">Select wallet</option>
+              <option value="opay">Opay</option>
+              <option value="palmpay">PalmPay</option>
+              <option value="kuda">Kuda Bank</option>
+              <option value="moniepoint">Moniepoint</option>
+              <option value="access">Access Bank</option>
+              <option value="gtbank">GTBank</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Account Number</label>
+            <input type="text" id="wallet-account" placeholder="Enter account number">
+          </div>
+          <div class="form-group">
+            <label>Account Name</label>
+            <input type="text" id="wallet-name" placeholder="Account holder name">
+          </div>
+          <div class="modal-actions">
+            <button class="secondary-btn" id="cancel-add-wallet">Cancel</button>
+            <button class="primary-btn" id="confirm-add-wallet">Link Wallet</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loans View -->
+      <section class="loans-view hidden" id="loans-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-loans">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Loans</h1>
+        </header>
+        <div class="loan-eligibility">
+          <div class="eligibility-card">
+            <span class="eligibility-label">Your Loan Limit</span>
+            <div class="eligibility-amount">
+              <span class="currency">₦</span>
+              <span id="loan-limit">50,000</span>
+            </div>
+            <p class="repay-note">1.5% interest rate</p>
+          </div>
+        </div>
+        <div class="form-container">
+          <h3>Apply for Loan</h3>
+          <div class="form-group">
+            <label>Amount (NGN)</label>
+            <div class="amount-input">
+              <span class="currency-prefix">₦</span>
+              <input type="number" id="loan-amount" placeholder="0.00" min="1000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Duration</label>
+            <select id="loan-duration">
+              <option value="30">30 Days</option>
+              <option value="60">60 Days</option>
+              <option value="90">90 Days</option>
+            </select>
+          </div>
+          <button class="primary-btn" id="apply-loan-btn">Apply for Loan</button>
+        </div>
+        <div class="active-loans">
+          <h3>Active Loans</h3>
+          <div class="loans-list" id="loans-list">
+            <div class="empty-loans"><p>No active loans</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Transaction History View -->
+      <section class="history-view hidden" id="history-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-history">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Transaction History</h1>
+        </header>
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="credit">Received</button>
+          <button class="filter-tab" data-filter="debit">Sent</button>
+          <button class="filter-tab" data-filter="pending">Pending</button>
+        </div>
+        <div class="transactions-full-list" id="transactions-full-list">
+          <div class="empty-state">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            <p>No transactions yet</p>
+          </div>
+        </div>
+        </section>
+
+      <!-- Notifications View -->
+      <section class="notifications-view hidden" id="notifications-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-notifications">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Notifications</h1>
+        </header>
+        <div class="form-container" style="padding: 0 16px 16px;">
+          <div class="section-header" style="margin-bottom: 8px;">
+            <h2 style="font-size: 0.95rem;">Recent Alerts</h2>
+          </div>
+          <div id="notifications-list" class="transactions-full-list" style="max-height: 60vh; overflow: auto; padding: 12px 0;">
+            <div class="transaction-item" style="cursor:default;">
+              <div class="tx-details" style="flex:1;">
+                <div class="tx-title">No new notifications</div>
+              </div>
+              <div class="tx-amount" style="font-weight:700; color: var(--text-muted);">-</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Chat Popup (hidden by default) -->
+      <div id="ai-chat-popup" class="modal-overlay hidden" aria-hidden="true">
+        <div class="modal-content" style="max-width: 520px; width: 100%; display:flex; flex-direction:column; height: 540px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--border);">
+            <strong>AI Assistant</strong>
+            <button id="ai-chat-close" class="back-btn">×</button>
+          </div>
+          <div id="ai-chat-messages" style="flex:1; overflow:auto; padding: 8px; border:1px solid var(--border); border-radius:8px; background:var(--card-alt);"></div>
+          <div style="display:flex; gap:8px; padding-top:8px;">
+            <input id="ai-chat-input" placeholder="Ask me anything..." style="flex:1; padding:12px; border-radius:6px; border:1px solid var(--border);"/>
+            <button id="ai-chat-send" class="primary-btn" style="flex:0 0 auto; padding:12px 16px;">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating AI Chat Button -->
+      <button id="ai-chat-btn" class="ai-chat-fab" title="Chat with AI">AI</button>
+      <!-- Transaction Reporting View -->
+      <section class="transaction-report-view hidden" id="transaction-report-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-trx-report">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Report Transaction</h1>
+        </header>
+        <div class="form-container">
+          <div class="form-group">
+            <label>Transaction ID</label>
+            <input type="text" id="report-tx-id" placeholder="TX1234...">
+          </div>
+          <div class="form-group">
+            <label>Issue Type</label>
+            <select id="report-issue-type">
+              <option value="dispute">Dispute / Charge</option>
+              <option value="refund">Refund Request</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="report-description" rows="4" placeholder="Describe the issue in detail..."></textarea>
+          </div>
+          <button class="primary-btn" id="submit-transaction-report">Submit Report</button>
+        </div>
+      </section>
+
+      <!-- Profile View -->
+      <section class="profile-view hidden" id="profile-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-profile">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Profile</h1>
+        </header>
+        <div class="profile-header">
+          <div class="avatar-large" id="user-avatar">G</div>
+          <div class="profile-info">
+            <h2 id="profile-name">Guest User</h2>
+            <p id="profile-phone">+234 800 000 0000</p>
+          </div>
+        </div>
+        <div class="profile-menu">
+          <button class="menu-item" id="btn-edit-name">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Edit Profile</span>
+          </button>
+          <button class="menu-item" id="btn-fund-wallet">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+            <span>Fund Wallet</span>
+          </button>
+          <button class="menu-item" id="btn-report-issue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>Report Issue</span>
+          </button>
+          <button class="menu-item" id="btn-transaction-dispute">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+            </svg>
+            <span>Dispute Transaction</span>
+          </button>
+          <button class="menu-item logout" id="btn-logout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>Log Out</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Fund Wallet View -->
+      <section class="fund-view hidden" id="fund-view">
+        <header class="page-header">
+          <button class="back-btn" id="back-from-fund">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1>Fund Wallet</h1>
+        </header>
+        <div class="form-container">
+          <div class="form-group">
+            <label>Currency</label>
+            <select id="fund-currency">
+              <option value="NGN">🇳🇬 Nigerian Naira (NGN)</option>
+              <option value="USD">🇺🇸 US Dollar (USD)</option>
+              <option value="GBP">🇬🇧 British Pound (GBP)</option>
+              <option value="EUR">🇪🇺 Euro (EUR)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Amount</label>
+            <div class="amount-input">
+              <span class="currency-prefix" id="fund-currency-prefix">₦</span>
+              <input type="number" id="fund-amount" placeholder="0.00" min="100">
+            </div>
+          </div>
+          <div class="payment-methods">
+            <h3>Payment Method</h3>
+            <div class="payment-option">
+              <input type="radio" name="payment" id="card-payment" value="card" checked>
+              <label for="card-payment">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                  <line x1="1" y1="10" x2="23" y2="10"/>
+                </svg>
+                <span>Debit/Credit Card</span>
+              </label>
+            </div>
+            <div class="payment-option">
+              <input type="radio" name="payment" id="bank-payment" value="bank">
+              <label for="bank-payment">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 21h18"/>
+                  <path d="M3 10h18"/>
+                </svg>
+                <span>Bank Transfer</span>
+              </label>
+            </div>
+          </div>
+          <button class="primary-btn" id="fund-wallet-btn">Fund Wallet</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="dashboard-view">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-view="history-view">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+        <span>History</span>
+      </button>
+      <button class="nav-item" data-view="currency-view">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="17 1 21 5 17 9"/>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+          <polyline points="7 23 3 19 7 15"/>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+        </svg>
+        <span>Exchange</span>
+      </button>
+      <button class="nav-item" data-view="profile-view">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay hidden" id="confirm-modal">
+      <div class="modal-content">
+        <h2 id="modal-title">Confirm Transaction</h2>
+        <div id="modal-body"></div>
+        <div class="modal-actions">
+          <button class="secondary-btn" id="modal-cancel">Cancel</button>
+          <button class="primary-btn" id="modal-confirm">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transaction Actions Modal -->
+    <div class="modal-overlay hidden" id="tx-actions-modal">
+      <div class="modal-content">
+        <h2 id="tx-modal-title">Transaction Details</h2>
+        <div id="tx-modal-body"></div>
+        <div class="modal-actions">
+          <button class="secondary-btn" id="halt-tx-btn">Halt/Cancel</button>
+          <button class="danger-btn" id="report-tx-btn">Report Issue</button>
+        </div>
+        <button class="close-modal-btn" id="close-tx-modal">Close</button>
+      </div>
+    </div>
+
+    <!-- Crypto Conversion Modal -->
+    <div class="modal-overlay hidden" id="crypto-convert-modal">
+      <div class="modal-content">
+        <h2>Crypto Conversion</h2>
+        <div class="convert-type-tabs">
+          <button class="convert-tab active" data-convert="fiat-to-crypto">Fiat → Crypto</button>
+          <button class="convert-tab" data-convert="crypto-to-fiat">Crypto → Fiat</button>
+        </div>
+        <div class="convert-form" id="convert-fiat-crypto">
+          <div class="form-group">
+            <label>From Currency</label>
+            <select id="convert-from-currency">
+              <option value="NGN">🇳🇬 NGN (₦)</option>
+              <option value="USD">🇺🇸 USD ($)</option>
+              <option value="GBP">🇬🇧 GBP (£)</option>
+              <option value="EUR">🇪🇺 EUR (€)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Amount</label>
+            <input type="number" id="convert-fiat-amount" placeholder="Enter amount" min="0" step="0.01">
+            <p class="balance-hint">Available: <span id="convert-fiat-balance">0.00</span></p>
+          </div>
+          <div class="form-group">
+            <label>To Crypto</label>
+            <select id="convert-to-crypto">
+              <option value="BTC">₿ Bitcoin (BTC)</option>
+              <option value="ETH">Ξ Ethereum (ETH)</option>
+              <option value="USDT">₮ Tether (USDT)</option>
+              <option value="BNB">🔶 Binance Coin (BNB)</option>
+              <option value="XRP">✕ Ripple (XRP)</option>
+              <option value="ADA">₳ Cardano (ADA)</option>
+              <option value="SOL">◎ Solana (SOL)</option>
+              <option value="DOGE">Ð Dogecoin (DOGE)</option>
+            </select>
+          </div>
+          <div class="conversion-preview">
+            <div class="preview-row">
+              <span>Rate:</span>
+              <span id="convert-rate-fiat">1 USD = 0.000022 BTC</span>
+            </div>
+            <div class="preview-row">
+              <span>You receive:</span>
+              <span id="convert-result-fiat">0.00000000 BTC</span>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="secondary-btn" id="cancel-convert-fiat">Cancel</button>
+            <button class="primary-btn" id="confirm-convert-fiat">Convert</button>
+          </div>
+        </div>
+        <div class="convert-form hidden" id="convert-crypto-fiat">
+          <div class="form-group">
+            <label>From Crypto</label>
+            <select id="convert-from-crypto">
+              <option value="BTC">₿ Bitcoin (BTC)</option>
+              <option value="ETH">Ξ Ethereum (ETH)</option>
+              <option value="USDT">₮ Tether (USDT)</option>
+              <option value="BNB">🔶 Binance Coin (BNB)</option>
+              <option value="XRP">✕ Ripple (XRP)</option>
+              <option value="ADA">₳ Cardano (ADA)</option>
+              <option value="SOL">◎ Solana (SOL)</option>
+              <option value="DOGE">Ð Dogecoin (DOGE)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Crypto Amount</label>
+            <input type="number" id="convert-crypto-amount" placeholder="Enter crypto amount" min="0" step="0.00000001">
+            <p class="balance-hint">Available: <span id="convert-crypto-balance">0.00000000</span></p>
+          </div>
+          <div class="form-group">
+            <label>To Currency</label>
+            <select id="convert-to-fiat">
+              <option value="NGN">🇳🇬 NGN (₦)</option>
+              <option value="USD">🇺🇸 USD ($)</option>
+              <option value="GBP">🇬🇧 GBP (£)</option>
+              <option value="EUR">🇪🇺 EUR (€)</option>
+            </select>
+          </div>
+          <div class="conversion-preview">
+            <div class="preview-row">
+              <span>Rate:</span>
+              <span id="convert-rate-crypto">1 BTC = 45,230.50 USD</span>
+            </div>
+            <div class="preview-row">
+              <span>You receive:</span>
+              <span id="convert-result-crypto">$0.00</span>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="secondary-btn" id="cancel-convert-crypto">Cancel</button>
+            <button class="primary-btn" id="confirm-convert-crypto">Convert</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Report Dispute Modal -->
+    <div class="modal-overlay hidden" id="report-modal">
+      <div class="modal-content">
+        <h2>Report Transaction Issue</h2>
+        <div class="form-group">
+          <label>Transaction Reference</label>
+          <input type="text" id="dispute-reference" placeholder="Enter transaction reference">
+        </div>
+        <div class="form-group">
+          <label>Issue Type</label>
+          <select id="dispute-type">
+            <option value="">Select issue type</option>
+            <option value="wrong_recipient">Wrong Recipient</option>
+            <option value="duplicate">Duplicate Transaction</option>
+            <option value="unauthorized">Unauthorized Transaction</option>
+            <option value="not_received">Amount Not Received</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="dispute-description" placeholder="Describe the issue..." rows="4"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="secondary-btn" id="cancel-dispute">Cancel</button>
+          <button class="primary-btn" id="submit-dispute">Submit Report</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./src/wallet.js"></script>
+</body>
+</html>
